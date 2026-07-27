@@ -1,0 +1,1484 @@
+{
+  "info": {
+    "_postman_id": "d3efbe35-0915-400c-bbc8-fdd6cc7f3eee",
+    "name": "Hub de Leitura",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56322241",
+    "_collection_link": "https://go.postman.co/collection/56322241-d3efbe35-0915-400c-bbc8-fdd6cc7f3eee?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Autenticação",
+      "item": [
+        {
+          "name": "Cadastrando usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve validar se o status code é 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de usuário criado com sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Usuário criado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{$randomFullName}}\",\n  \"email\": \"{{$randomEmail}}\",\n  \"password\": \"senha123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users",
+              "host": [
+                "{{baseUrl}}users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E-mail já utilizado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de usuário criado com sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Email já está sendo usado por outro usuário.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{$randomFullName}}\",\n  \"email\": \"Claud14@yahoo.com\",\n  \"password\": \"{{$randomPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users",
+              "host": [
+                "{{baseUrl}}users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "E-mail em formato inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code é 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar a mensagem de usuário criado com sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Formato de email inválido.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{$randomFullName}}\",\n  \"email\": \"Claud1ahoo.com\",\n  \"password\": \"{{$randomPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users",
+              "host": [
+                "{{baseUrl}}users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve validar o status code 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const tokenGerado = pm.response.json().token\r",
+                  "pm.environment.set(\"tokenuser\", tokenGerado);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Maria Waters\",\r\n  \"email\": \"Janelle_Larkin48@yahoo.com\",\r\n  \"password\": \"senha123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}login",
+              "host": [
+                "{{baseUrl}}login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login com dados inválidos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve validar o status code 401\", function () {\r",
+                  "    pm.response.to.have.status(401);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar de erro de dados\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Email ou senha incorretos.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"{{usuario}}\",\r\n  \"email\": \"Claud16@yahoo.com\",\r\n  \"password\": \"senha123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}login",
+              "host": [
+                "{{baseUrl}}login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login com dados inválidos pt.2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve validar o status code 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar de erro de dados\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Email e senha são obrigatórios.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"{{usuario}}\",\r\n  \"email\": \"\",\r\n  \"password\": \"senha12\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}login",
+              "host": [
+                "{{baseUrl}}login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const tokenGerado = pm.response.json().token\r",
+                  "pm.environment.set(\"token\", tokenGerado);\r",
+                  "\r",
+                  "pm.test(\"Validar status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Valida se o ID do admin é 1\", function () {\r",
+                  "    const admin = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(admin.id).to.eql(1);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Valida o login do admin\", function () {\r",
+                  "    const boolean = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(boolean.isAdmin).to.eql(true);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@biblioteca.com\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}login",
+              "host": [
+                "{{baseUrl}}login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Gestão de Usuários",
+      "item": [
+        {
+          "name": "Listar usuários",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Deve validar o status code 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"A resposta deve retornar uma lista (array) em 'users'\", function () {\r",
+                  "    const resposta = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(resposta.users).to.be.an('array');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"A lista de usuários não deve estar vazia\", function () {\r",
+                  "    const resposta = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(resposta.users).to.not.be.empty;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@biblioteca.com\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users",
+              "host": [
+                "{{baseUrl}}users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Alterar usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Valida o status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Valida a mensagem de sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Usuário atualizado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Usuário Para Teste\",\r\n    \"email\": \"usuarioprimeiro@teste.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users/2",
+              "host": [
+                "{{baseUrl}}users"
+              ],
+              "path": [
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletando usuário",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Valida o reset do carrinho e das reservas.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Carrinho e histórico de reservas também foram removidos.\");\r",
+                  "});\r",
+                  "pm.test(\"Valida a mensagem da remoção do Usuário.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Usuário removido com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "{{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users/3",
+              "host": [
+                "{{baseUrl}}users"
+              ],
+              "path": [
+                "3"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar usuários por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Validar status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}users/14",
+              "host": [
+                "{{baseUrl}}users"
+              ],
+              "path": [
+                "14"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Catálogo de Livros",
+      "item": [
+        {
+          "name": "Listar todos os livros",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSITIVO: DEVE RETORNAR A LISTA DOS LIVROS DISPONÍVEIS. \r",
+                  "\r",
+                  "pm.test(\"Deve validar se o status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "}); \r",
+                  "pm.test(\"Deve validar se o elemento books está presente\", function(){\r",
+                  "    pm.expect(pm.response.json()).to.have.property(\"books\")\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books",
+              "host": [
+                "{{baseUrl}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livros com filtro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSITIVO: DEVE RETORNAR O LIVRO HARRY POTTER E A PEDRA FILOSOFAL OU CORRESPONDENTE AO FILTRO.\r",
+                  "\r",
+                  "pm.test(\"Deve validar se o status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Deve validar se trouxe o livro Harry Potter.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Harry Potter e a Pedra Filosofal\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}books?category=Fantasia&available=true&limit=10&offset=0&orderBy=title&order=ASC",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "query": [
+                {
+                  "key": "category",
+                  "value": "Fantasia"
+                },
+                {
+                  "key": "available",
+                  "value": "true"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "orderBy",
+                  "value": "title"
+                },
+                {
+                  "key": "order",
+                  "value": "ASC"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar categorias",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSITIVO: VERIFICAR SE A LISTA DE CATEGORIA É RETORNADA COM SUCESSO. \r",
+                  "\r",
+                  "pm.test(\"Validar se o status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"A resposta deve retornar uma lista (array) em 'categories'\", function () {\r",
+                  "    const categoria = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(categoria.categories).to.be.an('array');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"A lista de categorias não deve estar vazia\", function () {\r",
+                  "    const categoria = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(categoria.categories).to.not.be.empty;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/categories",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar autores",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSTIVO: DEVE RETORNAR A LISTA DE AUTORES E VALIDAR SE ESTÁ TUDO OK.\r",
+                  "\r",
+                  "pm.test(\"Validar se o status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"A resposta deve retornar uma lista (array) em 'categories'\", function () {\r",
+                  "    const autores = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(autores.authors).to.be.an('array');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"A lista de categorias não deve estar vazia\", function () {\r",
+                  "    const autores = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(autores.authors).to.not.be.empty;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/authors",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "authors"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar livros por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSTIVO: DEVE RETORNAR AS INFORMAÇÕES DE UM LIVRO CORRESPONDENTE AO ID SELECIONADO.\r",
+                  "\r",
+                  "pm.test(\"Validar se o status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"As informações em book não deve estar vazia\", function () {\r",
+                  "    const infoLivro = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(infoLivro.book).to.not.be.empty;\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/1",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar ID inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO PROCURAR ID INEXISTENTE.\r",
+                  "\r",
+                  "pm.test(\"Validar se o status code é 404\", function () {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validar mensagem de erro.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro não encontrado.\");\r",
+                  "})"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/603",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "603"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionando novos livros ao catálogo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSITIVO: ADICIONANDO LIVROS AO CATÁLOGO (DADOS FAKES)\r",
+                  "\r",
+                  "pm.test(\"Status code é 201\", function () {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validar mensagem de sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro criado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The {{$randomCatchPhrase}}\",\n  \"author\": \"{{$randomFirstName}} {{$randomLastName}}\",\n  \"description\": \"{{$randomLoremWords}}\",\n  \"category\": \"Fantasia\",\n  \"isbn\": \"{{$randomUUID}}\",\n  \"editor\": \"Editora {{$randomFirstName}}\",\n  \"language\": \"Português\",\n  \"publication_year\": 2023,\n  \"pages\": 312,\n  \"format\": \"Físico\",\n  \"total_copies\": 4,\n  \"available_copies\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books",
+              "host": [
+                "{{baseUrl}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionando um livro já existente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO TENTAR ADICIONAR UM LIVRO QUE JÁ EXISTE NO BANCO DE DADOS.\r",
+                  "\r",
+                  "pm.test(\"Status code é 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validar mensagem de sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Já existe um livro com este título e autor.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"O Cortiço\",\n  \"author\": \"Aluísio Azevedo\",\n  \"description\": \"Romance naturalista que retrata a vida em um cortiço\",\n  \"category\": \"Literatura Brasileira\",\n  \"isbn\": \"978-85-260-1320-6\",\n  \"editor\": \"Editora Ática\",\n  \"language\": \"Português\",\n  \"publication_year\": 1890,\n  \"pages\": 312,\n  \"format\": \"Físico\",\n  \"total_copies\": 4,\n  \"available_copies\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books",
+              "host": [
+                "{{baseUrl}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Adicionar livro com o ano de publi abaixo do ano 1400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO TENTAR ADICIOANR LIVROS COM O ANO DE PUBLICAÇÃO ABAIXO DO ANO 1400\r",
+                  "\r",
+                  "pm.test(\"Status code é 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Valida a mensagem de error.\", function () {\r",
+                  "    const mensagem = pm.response.json();\r",
+                  "    \r",
+                  "    pm.expect(mensagem.message).to.include(\"must be greater than or equal to 1400\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"The {{$randomCatchPhrase}}\",\n  \"author\": \"{{$randomFirstName}} {{$randomLastName}}\",\n  \"description\": \"{{$randomLoremWords}}\",\n  \"category\": \"Fantasia\",\n  \"isbn\": \"{{$randomUUID}}\",\n  \"editor\": \"Editora {{$randomFirstName}}\",\n  \"language\": \"Português\",\n  \"publication_year\": 1350,\n  \"pages\": 312,\n  \"format\": \"Físico\",\n  \"total_copies\": 4,\n  \"available_copies\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books",
+              "host": [
+                "{{baseUrl}}books"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizando um livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSITIVO: DEVE ATUALIZAR AS INFORMAÇÕES MODIFICADAS.\r",
+                  "\r",
+                  "pm.test(\"Deve validar que o status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Deve validar mensagem de sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro atualizado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"O Deus e a Raposa\",\n  \"author\": \"Sophie Kim\",\n  \"description\": \"Ele é um deus caído, ela é uma raposa com um passado célebre, eles farão qualquer coisa para superar um ao outro. Qualquer coisa, exceto se apaixonar...\",\n\n  \"category\": \"Fantasia\",\n  \"editor\": \"Harlequin\",\n  \"language\": \"Português\",\n  \"publication_year\": 2023,\n  \"pages\": 512,\n  \"format\": \"Físico\",\n  \"total_copies\": 10,\n  \"available_copies\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/2",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Falhando ao atualizar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO ALTERAR PARA UM LIVRO COM FORMATO INVÁLIDO (E-BOOK). \r",
+                  "\r",
+                  "pm.test(\"Deve validar que o status code é 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"O objeto deve conter o erro de formato.\", function () {\r",
+                  "    const campo = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(campo.field).to.eql(\"format\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"O Deus e a Raposa\",\n  \"author\": \"Sophie Kim\",\n  \"description\": \"Ele é um deus caído, ela é uma raposa com um passado célebre, eles farão qualquer coisa para superar um ao outro. Qualquer coisa, exceto se apaixonar...\",\n\n  \"category\": \"Fantasia\",\n  \"editor\": \"Harlequin\",\n  \"language\": \"Português\",\n  \"publication_year\": 2023,\n  \"pages\": 512,\n  \"format\": \"e-Book\",\n  \"total_copies\": 10,\n  \"available_copies\": 50\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/2",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Falhando ao atualizar sem autorização",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO TENTAR ATUALIZAR UM LIVRO SEM AUTORIZAÇÃO.\r",
+                  "\r",
+                  "pm.test(\"Deve validar que o status code é 403\", function () {\r",
+                  "    pm.response.to.have.status(403);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"O objeto deve conter o erro de admin.\", function () {\r",
+                  "    const token = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(token.error).to.eql(\"ADMIN_REQUIRED\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "accept",
+                "value": "*/*"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{json_web_token_0aon}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Aprendiz do Vilão\",\n  \"author\": \" Hannah Nicole Maehrer\",\n  \"description\": \"Evie Sage nunca esteve tão feliz de ser a assistente do Vilão\",\n  \"category\": \"Poesia\",\n  \"editor\": \"Alt\",\n  \"language\": \"Português\",\n  \"publication_year\": 2000,\n  \"pages\": 502,\n  \"format\": \"Físico\",\n  \"total_copies\": 10,\n  \"available_copies\": 5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/15",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "15"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Deletando livro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO POSITIVO: DEVE DELETAR O LIVRO COM SUCESSO.\r",
+                  "\r",
+                  "pm.test(\"Status code é 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Deve validar de sucesso.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Livro deletado com sucesso.\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/6",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Falhando ao deletar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO TENTAR DELETAR O LIVRO SEM AUTORIZAÇÃO.\r",
+                  "\r",
+                  "pm.test(\"Deve validar que o status code é 403\", function () {\r",
+                  "    pm.response.to.have.status(403);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"O objeto deve conter o erro de admin.\", function () {\r",
+                  "    const token = pm.response.json();\r",
+                  "\r",
+                  "    pm.expect(token.error).to.eql(\"ADMIN_REQUIRED\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{supabase_service_role_api_key_122p}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/11",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "11"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Falhando ao deletar livro em reserva",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// CENÁRIO NEGATIVO: DEVE FALHAR AO DELETAR LIVRO EM RESERVA.\r",
+                  "\r",
+                  "pm.test(\"Status code é 400\", function () {\r",
+                  "    pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validar mensagem de error.\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Não é possível deletar livro com 1 reserva(s) ativa(s).\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "{{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}books/14",
+              "host": [
+                "{{baseUrl}}books"
+              ],
+              "path": [
+                "14"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0d4m",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_13n5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0aon",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0s1m",
+      "secret": true
+    },
+    {
+      "key": "supabase_service_role_api_key_122p",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0b2b",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1e5y",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0tko",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0j0b",
+      "secret": true
+    },
+    {
+      "key": "bearer_token_0q6r",
+      "secret": true
+    }
+  ]
+}
